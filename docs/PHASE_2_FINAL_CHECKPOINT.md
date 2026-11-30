@@ -1,0 +1,27 @@
+# Phase 2 execution checkpoint — verification in progress
+
+Phase 2 is not yet declared complete. Phase 3 has not started. Resume from this file if execution stops before the final report.
+
+The integrated generator now includes payment-method-specific failure, retries, dispatch/delivery/return controls, individual customer propensities, time-ordered payment/delivery/return feedback, repeat-purchase and recency effects, price/discount response, seasonal and category effects, and daily baseline calibration. The shared offline scenario definitions cover 1–10, 13–16 and 18; existing corruption/control tooling covers 11, 12 and 17. Scenario-specific tests and persisted runs exist, including an observed subgroup reversal and observational equivalence for 18. See tests/test_process_scenarios.py and tests/test_datasets.py.
+
+Current baseline snapshots: test `2656f000-a3e7-405e-98d7-2e15b5db5782`, demo `49e78871-8226-4be6-ae9b-9db54b81aed1`, full `af712c91-adb5-40cf-bcdc-c138096da95f`. Full has 100,000 orders, 20,000 customers and 1,000 products. These and UCI `a03deed4-d80c-4b89-b6f7-b8ee9025033d` were approved under `2-final-rules-20261128d`. Independent DuckDB checks found zero payment, allocated-discount, stock balance, demand balance, session-link, acquisition-time and return-time mismatches. Full profile spans 2023 and 2024. UCI actual counts are 1,067,371 rows, 22,950 negative quantities and 243,007 missing customer IDs; source checksums match PHASE_2B_VERIFICATION.
+
+Process scenarios 1–10 and 13–16/18 were published after removing reconstruction seeds from their runtime manifests; 11, 12 and 17 were regenerated under the current rules. A check opened all 18 and found no scenario labels, hidden controls, truth paths or seeds in their manifests. Thirty-five older scenario snapshots with exposed seeds were revoked, not deleted. Same-user filesystem access is not a security boundary.
+
+Completed checks before final validation additions: 58 backend tests passed, 1 PostgreSQL test skipped, 88% coverage; later focused checks for numeric type and prorated refund validation passed. Frontend lint, typecheck, two Vitest tests, build and one Playwright smoke test passed. Ports 8000/5173 belonged to another application, so the smoke test used isolated 8001/5174; its temporary configuration was removed. Ruff and pip checks passed before the latest test addition.
+
+Remaining before claiming completion: run the complete backend suite and coverage after all final code/test changes; run final Ruff checks; confirm all current snapshot approvals and scenario acceptance tests; record actual scenario effect values and baseline resource measurements in PHASE_2_FINAL_VERIFICATION.md; update the requested documentation and all 25 individual acceptance statuses; distinguish any remaining unverified requirement from a pass. If any check fails, fix and rerun it. Do not begin Phase 3 or claim production readiness.
+
+Latest interruption: current-code test snapshot d1e2a856-ad38-4885-8150-ebaed579b2a5 and demo 128e84bb-abea-4b79-b852-4d1ae51e66d4 are approved. The attempted current-code full generation failed its calibrated daily target because of insufficient inventory; the older full snapshot predates the latest propensity calibration. Fix full-profile baseline stock, regenerate and verify full, then rerun final checks. Do not claim completion yet.
+
+Resumption: GenerationConfig now records baseline_stock (12 default; full profile 100), and generate uses it only when explicit funnel controls are absent. A focused regression test passed. Full regeneration and complete backend tests are running; Ruff and pip check passed before the added regression test.
+
+Full baseline bdecb79d-a3c8-46d1-9843-84d85ac8c6be generated and approved: 100000 orders, 20000 customers, 1000 products; generation 79.746 s, publication total 118.184 s, peak working set 1464623104 bytes. Pending independent persisted-data checks, final complete backend result and consolidated documentation.
+
+Full bdecb79d-a3c8-46d1-9843-84d85ac8c6be: independent DuckDB counts show zero payment, discount, session, acquisition, return-timing, inventory or negative-stock mismatches; 22652249 Parquet bytes, generation peak 988303360 bytes, order span 2023-01-01 to 2024-12-31. All 18 scenario approvals reopened; UCI snapshot reopened and both raw SHA-256 values match. Complete backend run: 61 passed, 1 skipped; new stock regression passed separately. Coverage run and regenerated test/demo profiles are running. Ruff and pip check passed.
+
+Regenerated current test 14368de0-2fcd-4916-b922-b6d5a57d1283 and demo e45bf337-74f5-44d8-827e-bf3c23eff4a6; both passed approval. Full evidence and scenario observations are updated in PHASE_2_FINAL_VERIFICATION. Awaiting complete backend coverage run before final status; update README, acceptance and checkpoint after it finishes.
+
+## Final verified checkpoint
+
+Phase 2 acceptance gate PASSED. Final baseline snapshots: test 14368de0-2fcd-4916-b922-b6d5a57d1283, demo e45bf337-74f5-44d8-827e-bf3c23eff4a6, full bdecb79d-a3c8-46d1-9843-84d85ac8c6be. Final backend coverage run: 62 passed, 1 PostgreSQL-dependent skip, 88% coverage; Ruff lint/format and pip check passed. Frontend checks and isolated Playwright smoke passed as recorded in PHASE_2_FINAL_VERIFICATION. All 18 scenario snapshots and acceptance tests, UCI checksums, persisted DuckDB integrity checks, and all 25 criteria are recorded in the consolidated verification. Earlier pending statements above are historical. No commit, push or Phase 3.

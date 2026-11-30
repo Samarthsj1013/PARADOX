@@ -1,0 +1,9 @@
+# Architecture
+
+Phase 1 implements the operational API and an in-memory DuckDB connectivity query. A PostgreSQL URL is optional for local startup but required for readiness. No analytical data or business operations exist yet. The React shell calls the live health and metadata endpoints. The backend Docker build uses a narrowly scoped backend context that excludes the evaluator.
+
+One modular monolith: React/TypeScript/Vite/Plotly → FastAPI/Pydantic → application orchestration → domain engines → repository adapters. SQLAlchemy accesses PostgreSQL for tenant-scoped metadata, runs and audit; read-only DuckDB queries immutable Parquet analytical snapshots. Local PostgreSQL may run in Docker. Power BI consumes approved aggregates and reconciles DAX to canonical SQL.
+
+Pipeline: source → validated staging → atomic snapshot and manifest → quality gate → versioned metrics → detection → adaptive investigation → evidence and ranking → report. The offline evaluator stores ground truth separately; runtime must neither import evaluator code nor access truth. Runtime manifests contain no scenario labels. Snapshot, metric, policy and software versions, query IDs, parameters, seed and as-of are recorded. Filter on availability time as well as event time.
+
+Core contracts: `AnalysisContext {tenant_id,snapshot_id,as_of,metric_version,policy_version}`; `MetricResult {value|null,unit,window,denominator,status,provenance}`; `Evidence {kind,effect,interval,p_adjusted,status,provenance,limitations}`; `Run {id,status,budget,actions,evidence,findings}`. Statuses: queued, running, complete, partial, blocked, failed. Null carries a reason. Timestamps UTC, reporting dates Asia/Kolkata, money INR decimal. Connections are request-scoped; read-only operations are allowlisted, parameterized and bounded. A future bounded executor must record interruption on restart; no separate service is required.

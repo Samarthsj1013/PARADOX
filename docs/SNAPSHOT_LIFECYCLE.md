@@ -1,0 +1,14 @@
+# Snapshot lifecycle — local adapter
+
+> Historical descriptions below are superseded by the final Phase 2 update at the end of this document and PHASE_2_FINAL_VERIFICATION.
+
+`LocalSnapshotRegistry` stores one atomic JSON state record per opaque UUID under the ignored `data/processed/.registry` directory. Publication stages files, writes an immutable manifest, renames the directory, then validates persisted checksums, row counts and the applicable dataset checks before transitioning staged → validated → approved. Failure records rejected. Revocation creates a durable revoked state, including for old unregistered snapshots. Unknown, unapproved, rejected, revoked, missing and checksum-tampered snapshots are rejected by `LocalSnapshotRegistry.open`; `app.datasets.audit.inspect` and `app.datasets.access.count_rows` use this path. The latter accepts only a manifest table identifier and a fixed parameterized count query. The offline scenario generator also opens its baseline through the registry.
+
+For the two currently implemented corrupted datasets, the offline generator checks the expected issue family and the registry compares the complete observed issue set before allowing a generic `with_exceptions` approval. The runtime manifest contains observed data-quality findings but no intervention name or expected answer. This is a limited local policy, not a general scenario-validation framework; additional scenarios need explicit reviewed policies and independent validation. UCI approval checks file hashes, Parquet schema and sheet row-count reconciliation; it does not prove every source value independently.
+
+Thirty-four superseded snapshots were revoked without deletion. Existing `revoked.json` entries also fail closed. Approvals carry the validation-rule version; a version change blocks supported reads until revalidation. The registry validates with the **currently implemented, incomplete** dataset rules: approval means those checks passed, not Phase 2 completion or production readiness. Per-snapshot lock files and atomic replacement protect ordinary concurrent transitions, but interrupted locks need manual inspection. The registry and data live under the same OS identity; direct filesystem access, same-user edits, replacement of the registry itself, and time-of-check/time-of-use races are not prevented. A production deployment requires protected durable PostgreSQL-backed records, immutable object storage, separate evaluator permissions, an approval policy and end-to-end authorization. No SQLite substitution is used.
+
+
+## Final Phase 2 update
+
+The current rule version is 2-final-rules-20261128d; UCI, final baselines and final scenario snapshots were revalidated or republished. Earlier approvals require revalidation. Scenario seeds are retained only in offline evaluator truth, while clean baseline seed metadata remains available. Local approvals do not provide same-user or production tenant isolation.
