@@ -39,13 +39,16 @@ def test_health_and_metadata(client):
     assert response.headers["x-request-id"]
     data = client.get("/api/v1/meta").json()
     assert data["project"] == "PARADOX"
+    assert data["phase"] == "anomaly_detection"
     assert len(data["engines"]) == 13
     statuses = {engine["id"]: engine["status"] for engine in data["engines"]}
-    assert statuses["ingestion"] == statuses["metrics"] == statuses["quality"] == "available"
+    assert all(
+        statuses[name] == "available" for name in ("ingestion", "metrics", "quality", "anomaly")
+    )
     assert all(
         status == "planned"
         for name, status in statuses.items()
-        if name not in {"ingestion", "quality", "metrics"}
+        if name not in {"ingestion", "quality", "metrics", "anomaly"}
     )
 
 
@@ -93,7 +96,7 @@ def test_registry_and_postgres():
     assert len({entry.identity for entry in REGISTRY}) == 13
     assert {
         entry.identity for entry in REGISTRY if entry.availability == Availability.AVAILABLE
-    } == {"ingestion", "quality", "metrics"}
+    } == {"ingestion", "quality", "metrics", "anomaly"}
     assert not postgres_ready(None)
 
 

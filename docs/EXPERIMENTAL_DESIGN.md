@@ -1,5 +1,7 @@
 # Experimental design
 
+Phase 5 includes both the earlier exploratory 18-case screen and a separately frozen independent evaluation. The supported independent cohort uses three fresh seeds, ten reference weeks, five intervention weeks and matched controls; its one-to-one rules, actual misses and limitations are in PHASE_5_VERIFICATION. The earlier single-case matching example was defined after inspection and is not a blind estimate; day-zero interventions often lack within-scenario reference history. Evaluator truth must not enter runtime detection.
+
 > Historical descriptions below are superseded by the final Phase 2 update at the end of this document and PHASE_2_FINAL_VERIFICATION.
 
 This table is the target experiment design, not evidence that scenarios have been implemented. Actual implementation status is in SCENARIO_CATALOG; only missing-record, duplicate-record, no-intervention and short-history test-profile variants currently exist.

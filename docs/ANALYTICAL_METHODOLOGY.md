@@ -1,5 +1,7 @@
 # Analytical methodology
 
+The following opening detection paragraph describes a planned method and does not describe the implemented Phase 5 engine. Its actual versioned rolling, weekday, persistence and change-point rules, event-time assumptions and limitations are documented in ANOMALY_DETECTION_ENGINE; Phase 5 acceptance has passed.
+
 Quality checks for missingness, duplicates, broken FKs, freshness and reconciliation return pass/warn/block scoped to affected metrics. Detection uses only available trailing history: weekday seasonal median and MAD residual scale, at least eight weeks, initial robust z threshold 3.5. If MAD is zero, use a documented absolute tolerance or abstain. Trend-aware seasonal regression may supplement this after rolling-origin validation. A predeclared two-window robust location contrast, minimum 14 observations per side, supplies change-point evidence, not cause. Calibrate on training seeds and evaluate on held-out seeds.
 
 For additive metrics Δ = Σ(current segment − baseline segment) across exhaustive mutually exclusive groups including unknown. A signed share is undefined when total Δ=0. For R=N/D, exact symmetric ΔR = (N1−N0)(1/D1+1/D0)/2 + (N1+N0)(1/D1−1/D0)/2, provided denominators are nonzero. For R=Σ wᵢrᵢ, mix decomposition is Σ[(w1−w0)(r1+r0)/2+(r1−r0)(w1+w0)/2]. Reconcile totals, flag absent groups, and test Simpson reversals with stratified rates and standardized composition. Contribution is not intervention effect.

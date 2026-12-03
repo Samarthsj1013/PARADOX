@@ -1,0 +1,266 @@
+[
+  {
+    "case": 1,
+    "metric": "gross_sales",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 3798.58
+  },
+  {
+    "case": 2,
+    "metric": "stockout_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 1,
+    "incident_dates": [
+      "2024-01-09"
+    ],
+    "observations": 60,
+    "duration_ms": 1875.45
+  },
+  {
+    "case": 3,
+    "metric": "payment_success_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 1817.22
+  },
+  {
+    "case": 4,
+    "metric": "order_volume",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 9,
+    "incident_dates": [
+      "2024-01-14",
+      "2024-01-15",
+      "2024-01-18",
+      "2024-02-01",
+      "2024-02-09",
+      "2024-02-11",
+      "2024-02-13",
+      "2024-02-17",
+      "2024-02-28"
+    ],
+    "observations": 60,
+    "duration_ms": 2025.1
+  },
+  {
+    "case": 5,
+    "metric": "customer_churn_rate",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 2366.01
+  },
+  {
+    "case": 6,
+    "metric": "return_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "no_anomaly",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 2229.62
+  },
+  {
+    "case": 7,
+    "metric": "order_volume",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "anomalies_detected",
+    "quality": "WARNING",
+    "incidents": 7,
+    "incident_dates": [
+      "2023-01-09",
+      "2023-01-24",
+      "2023-02-01",
+      "2023-02-11",
+      "2023-02-15",
+      "2023-02-22",
+      "2023-02-27"
+    ],
+    "observations": 60,
+    "duration_ms": 1816.93
+  },
+  {
+    "case": 8,
+    "metric": "average_order_value",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 5,
+    "incident_dates": [
+      "2024-01-20",
+      "2024-02-05",
+      "2024-02-19",
+      "2024-02-22",
+      "2024-02-26"
+    ],
+    "observations": 60,
+    "duration_ms": 2242.06
+  },
+  {
+    "case": 9,
+    "metric": "on_time_delivery_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 1414.96
+  },
+  {
+    "case": 10,
+    "metric": "conversion_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 10,
+    "incident_dates": [
+      "2024-01-14",
+      "2024-01-16",
+      "2024-01-29",
+      "2024-02-06",
+      "2024-02-07",
+      "2024-02-08",
+      "2024-02-14",
+      "2024-02-17",
+      "2024-02-20",
+      "2024-02-27"
+    ],
+    "observations": 60,
+    "duration_ms": 1561.28
+  },
+  {
+    "case": 11,
+    "metric": "gross_sales",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "quality_blocked",
+    "quality": "BLOCKED",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 0,
+    "duration_ms": 1235.78
+  },
+  {
+    "case": 12,
+    "metric": "gross_sales",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "quality_blocked",
+    "quality": "BLOCKED",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 0,
+    "duration_ms": 1152.68
+  },
+  {
+    "case": 13,
+    "metric": "stockout_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 1,
+    "incident_dates": [
+      "2024-01-09"
+    ],
+    "observations": 60,
+    "duration_ms": 1670.66
+  },
+  {
+    "case": 14,
+    "metric": "order_volume",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "anomalies_detected",
+    "quality": "WARNING",
+    "incidents": 8,
+    "incident_dates": [
+      "2023-01-18",
+      "2023-01-26",
+      "2023-02-07",
+      "2023-02-10",
+      "2023-02-12",
+      "2023-02-16",
+      "2023-02-19",
+      "2023-02-27"
+    ],
+    "observations": 60,
+    "duration_ms": 1870.05
+  },
+  {
+    "case": 15,
+    "metric": "conversion_rate",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "insufficient_evidence",
+    "quality": "WARNING",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 1956.4
+  },
+  {
+    "case": 16,
+    "metric": "payment_success_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 1356.69
+  },
+  {
+    "case": 17,
+    "metric": "order_volume",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 1595.73
+  },
+  {
+    "case": 18,
+    "metric": "gross_sales",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "incident_dates": [],
+    "observations": 60,
+    "duration_ms": 2953.24
+  }
+]

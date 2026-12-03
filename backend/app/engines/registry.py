@@ -32,7 +32,7 @@ NAMES = (
 )
 REGISTRY = tuple(
     EngineRegistration(name, "1.0", Availability.AVAILABLE)
-    if name in {"ingestion", "quality", "metrics"}
+    if name in {"ingestion", "quality", "metrics", "anomaly"}
     else EngineRegistration(name, "unimplemented", Availability.PLANNED)
     for name in NAMES
 )

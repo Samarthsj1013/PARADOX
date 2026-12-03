@@ -1,5 +1,7 @@
 # Acceptance criteria
 
+Phase 5 passed its original 25 criteria; individual evidence, independent results and limitations are tracked in PHASE_5_VERIFICATION. Four of 13 engines are locally available; Phase 6 has not started.
+
 Phase 2 final acceptance and individual evidence are tracked in PHASE_2_FINAL_VERIFICATION. All 18 scenario implementations have observation-based tests; the Phase 2 acceptance gate has passed. Historical Phase 2B results remain in PHASE_2B_VERIFICATION.
 
 Phase 1 verification status and outstanding environment blockers are recorded in PHASE_1_VERIFICATION; no later phase is implied by an implemented foundation.

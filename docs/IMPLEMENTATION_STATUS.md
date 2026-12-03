@@ -1,6 +1,6 @@
 # Implementation status
 
-Phase 2 has implemented all 18 controlled scenarios and generated approved current test, demo and full baselines. The Phase 2 acceptance gate has passed; see PHASE_2_FINAL_CHECKPOINT and PHASE_2_FINAL_VERIFICATION. PostgreSQL authenticated integration and Docker execution remain infrastructure limitations. Phase 3 provides the approved-snapshot warehouse, SQL metrics and analytical API; verification and limitations are recorded in PHASE_3_VERIFICATION. Phase 4 acceptance has passed; Phase 5 and production deployment have not started.
+Phase 2 has implemented all 18 controlled scenarios and generated approved current test, demo and full baselines. The Phase 2 acceptance gate has passed; see PHASE_2_FINAL_CHECKPOINT and PHASE_2_FINAL_VERIFICATION. PostgreSQL authenticated integration and Docker execution remain infrastructure limitations. Phase 3 provides the approved-snapshot warehouse, SQL metrics and analytical API; verification and limitations are recorded in PHASE_3_VERIFICATION. Phase 4 acceptance has passed. Phase 5 passed all 25 acceptance criteria; ingestion, quality, metrics and anomaly are available locally (4/13 engines), with six of 15 phases approved. See PHASE_5_CHECKPOINT and PHASE_5_VERIFICATION for independent results and limitations. Phase 6 and production deployment have not started.
 
 Historical status follows.
 
@@ -11,4 +11,4 @@ The prior standalone campaign funnel is now integrated in Phase 2C.1. Phase 2C r
 
 Phase 2C.1 integrates campaign-driven acquisition and sessions into actual snapshot generation. The remaining lifecycle and scenario work remains incomplete; see PHASE_2C_VERIFICATION.
 
-Phase 4 quality rules, gates, API, local engine adapter and frontend passed the 29-criterion acceptance gate. Ingestion, metrics and quality are available; verification evidence is recorded in PHASE_4_VERIFICATION and PHASE_4_CHECKPOINT. No Phase 5 implementation or production-readiness claim is made.
+Phase 4 quality rules, gates, API, local engine adapter and frontend passed the 29-criterion acceptance gate. This historical Phase 4 checkpoint is recorded in PHASE_4_VERIFICATION and PHASE_4_CHECKPOINT; Phase 5 has subsequently passed as described above. No production-readiness claim is made.

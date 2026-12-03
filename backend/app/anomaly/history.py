@@ -28,7 +28,14 @@ def event_time_series(warehouse, metric, start, end, grain):
         if len(results) == 100:
             raise ValueError("too many time buckets")
         cutoff = datetime.combine(hi, time.min, tzinfo=ZoneInfo("Asia/Kolkata"))
-        row = evaluate(warehouse, metric, lo, hi, cutoff)
+        # A snapshot-wide validation outcome may reflect defects first observed
+        # after this cutoff. Historical quality is assessed separately.
+        original_manifest = warehouse.manifest
+        try:
+            warehouse.manifest = {**original_manifest, "validation": {"status": "passed"}}
+            row = evaluate(warehouse, metric, lo, hi, cutoff)
+        finally:
+            warehouse.manifest = original_manifest
         if lo != current or hi != following:
             row["warnings"].append("This is a partial calendar period.")
             if row["status"] == "complete":

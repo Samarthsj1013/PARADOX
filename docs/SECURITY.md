@@ -1,5 +1,7 @@
 # Security design
 
+The Phase 5 anomaly engine uses the existing approved-snapshot warehouse, allowlisted metrics and bounded parameters. Scenario truth is read only by offline evaluator code, not runtime anomaly modules; local same-user access remains outside this isolation boundary. The local engine is not an authenticated, multi-tenant or production security boundary.
+
 Phase 2 raw source files and ground truth are local and ignored, not protected against another process running as the same user. No dataset upload/API was enabled. Current import scanning and Docker context restrictions are guardrails only; see GROUND_TRUTH_ISOLATION. Do not expose the preliminary UCI parser to arbitrary untrusted workbooks.
 
 Phase 2B adds local approved-snapshot reads with checksum and revocation enforcement. Approval uses incomplete local validation and is not a security boundary against a same-user process or administrator. The expected-defect approval mechanism is a trusted offline interface requiring later authorization hardening; see SNAPSHOT_LIFECYCLE.

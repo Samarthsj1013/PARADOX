@@ -46,3 +46,32 @@ def test_limits_and_registry():
         detect(observations([1.0] * 101))
     with pytest.raises(ValueError):
         detect(observations([1.0]), window=2)
+
+
+def test_change_point_does_not_report_opposite_direction_to_shift():
+    items = observations([10.0] * 8 + [30.0, 30.0, 30.0, 5.0])
+    alerts = detect(items)
+    assert not [
+        alert
+        for alert in alerts
+        if alert["date"] == items[-1]["date"].isoformat() and alert["detector"] == "change_point"
+    ]
+
+
+def test_change_point_requires_persistent_shift_beyond_reference_variability():
+    variable = observations([5.0, 15.0] * 8 + [14.0] * 4)
+    assert not [a for a in detect(variable) if a["detector"] == "change_point"]
+    shifted = observations([9.0, 11.0] * 8 + [30.0] * 4)
+    alerts = [a for a in detect(shifted) if a["detector"] == "change_point"]
+    assert alerts and alerts[-1]["version"] == "1.2"
+
+
+def test_sparse_count_reference_is_unavailable_without_imputing_zero():
+    items = observations([0.0, 1.0] * 6 + [20.0])
+    for item in items:
+        item["observation_count"] = int(item["value"])
+    assert detect(items, minimum_reference_support=30) == []
+    assert items[0]["value"] == 0.0
+    for item in items[:-1]:
+        item["observation_count"] = 3
+    assert detect(items, minimum_reference_support=30)

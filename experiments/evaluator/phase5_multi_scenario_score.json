@@ -1,0 +1,95 @@
+{
+  "limitation": "Post-inspection temporal/directional proxy; day-zero scenarios have no pre-intervention reference, and matches do not establish causes.",
+  "cases": [
+    {
+      "case": 2,
+      "status": "anomalies_detected",
+      "quality": "PASS",
+      "eligible": true,
+      "incident_count": 1,
+      "temporal_directional_matches": 1,
+      "unmatched_incidents": 0,
+      "unmatched_expected_windows": 0,
+      "delay_days": 10,
+      "day_zero_intervention": true
+    },
+    {
+      "case": 4,
+      "status": "no_anomaly",
+      "quality": "PASS",
+      "eligible": true,
+      "incident_count": 0,
+      "temporal_directional_matches": 0,
+      "unmatched_incidents": 0,
+      "unmatched_expected_windows": 1,
+      "delay_days": null,
+      "day_zero_intervention": true
+    },
+    {
+      "case": 6,
+      "status": "no_anomaly",
+      "quality": "PASS",
+      "eligible": true,
+      "incident_count": 0,
+      "temporal_directional_matches": 0,
+      "unmatched_incidents": 0,
+      "unmatched_expected_windows": 1,
+      "delay_days": null,
+      "day_zero_intervention": true
+    },
+    {
+      "case": 8,
+      "status": "anomalies_detected",
+      "quality": "PASS",
+      "eligible": true,
+      "incident_count": 4,
+      "temporal_directional_matches": 1,
+      "unmatched_incidents": 3,
+      "unmatched_expected_windows": 0,
+      "delay_days": 20,
+      "day_zero_intervention": true
+    },
+    {
+      "case": 10,
+      "status": "anomalies_detected",
+      "quality": "PASS",
+      "eligible": true,
+      "incident_count": 8,
+      "temporal_directional_matches": 1,
+      "unmatched_incidents": 7,
+      "unmatched_expected_windows": 0,
+      "delay_days": 37,
+      "day_zero_intervention": true
+    },
+    {
+      "case": 13,
+      "status": "anomalies_detected",
+      "quality": "PASS",
+      "eligible": true,
+      "incident_count": 1,
+      "temporal_directional_matches": 1,
+      "unmatched_incidents": 0,
+      "unmatched_expected_windows": 0,
+      "delay_days": 10,
+      "day_zero_intervention": true
+    },
+    {
+      "case": 15,
+      "status": "anomalies_detected",
+      "quality": "WARNING",
+      "eligible": true,
+      "incident_count": 4,
+      "temporal_directional_matches": 1,
+      "unmatched_incidents": 3,
+      "unmatched_expected_windows": 0,
+      "delay_days": 3,
+      "day_zero_intervention": false
+    }
+  ],
+  "temporal_directional_matches": 5,
+  "unmatched_incidents": 13,
+  "unmatched_expected_windows": 2,
+  "proxy_precision": 0.2777777777777778,
+  "proxy_recall": 0.7142857142857143,
+  "proxy_f1": 0.4
+}

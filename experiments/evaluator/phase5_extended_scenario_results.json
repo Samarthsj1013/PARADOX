@@ -1,0 +1,87 @@
+{
+  "limitation": "Exploratory retrospective windows chosen after inspection; no causal or blind accuracy claim.",
+  "cases": [
+    {
+      "case": 5,
+      "metric": "customer_churn_rate",
+      "grain": "week",
+      "segment": {},
+      "start": "2023-01-01",
+      "end_exclusive": "2023-08-09",
+      "quality": "PASS",
+      "status": "no_anomaly",
+      "observation_count": 33,
+      "complete_observations": 28,
+      "incident_dates": [],
+      "elapsed_ms": 1533.31
+    },
+    {
+      "case": 7,
+      "metric": "order_volume",
+      "grain": "week",
+      "segment": {},
+      "start": "2023-01-01",
+      "end_exclusive": "2024-01-01",
+      "quality": "WARNING",
+      "status": "anomalies_detected",
+      "observation_count": 53,
+      "complete_observations": 52,
+      "incident_dates": [
+        "2023-07-24",
+        "2023-08-21"
+      ],
+      "elapsed_ms": 1608.59
+    },
+    {
+      "case": 14,
+      "metric": "order_volume",
+      "grain": "week",
+      "segment": {},
+      "start": "2023-01-01",
+      "end_exclusive": "2024-01-01",
+      "quality": "WARNING",
+      "status": "anomalies_detected",
+      "observation_count": 53,
+      "complete_observations": 52,
+      "incident_dates": [
+        "2023-08-21"
+      ],
+      "elapsed_ms": 1552.98
+    },
+    {
+      "case": 15,
+      "metric": "conversion_rate",
+      "grain": "week",
+      "segment": {},
+      "start": "2023-01-01",
+      "end_exclusive": "2024-01-01",
+      "quality": "WARNING",
+      "status": "anomalies_detected",
+      "observation_count": 53,
+      "complete_observations": 52,
+      "incident_dates": [
+        "2023-03-20",
+        "2023-07-03",
+        "2023-09-04",
+        "2023-09-18"
+      ],
+      "elapsed_ms": 1615.0
+    },
+    {
+      "case": 16,
+      "metric": "payment_success_rate",
+      "grain": "day",
+      "segment": {
+        "payment_method": "card"
+      },
+      "start": "2024-01-01",
+      "end_exclusive": "2024-03-01",
+      "quality": "PASS",
+      "status": "insufficient_evidence",
+      "observation_count": 60,
+      "complete_observations": 0,
+      "incident_dates": [],
+      "elapsed_ms": 2181.63
+    }
+  ]
+}

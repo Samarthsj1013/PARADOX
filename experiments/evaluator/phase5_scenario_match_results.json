@@ -1,0 +1,35 @@
+{
+  "protocol": "Exploratory single-case retrospective matching after scenario inspection; not blind or representative.",
+  "case": 15,
+  "metric": "conversion_rate",
+  "grain": "week",
+  "quality": "WARNING",
+  "status": "anomalies_detected",
+  "window": [
+    "2023-06-30",
+    "2024-01-01"
+  ],
+  "tp": 1,
+  "fp_unmatched_incidents": 3,
+  "unmatched_inside_window": 2,
+  "fn": 0,
+  "precision": 0.25,
+  "recall": 1.0,
+  "f1": 0.4,
+  "false_alarm_periods": 1,
+  "eligible_negative_periods": 18,
+  "false_alarm_rate": 0.05555555555555555,
+  "detection_delay_days": 3,
+  "incident_dates": [
+    "2023-03-20",
+    "2023-07-03",
+    "2023-09-04",
+    "2023-09-18"
+  ],
+  "elapsed_ms": 1768.57,
+  "limitations": [
+    "Quality is evaluated snapshot-wide, not as of individual observations.",
+    "Metric values use the current availability cutoff; results are retrospective.",
+    "Detection is descriptive and does not identify causes or statistical significance."
+  ]
+}

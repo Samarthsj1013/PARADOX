@@ -281,12 +281,15 @@ def describe_rule(rule):
     return result
 
 
-def assess(warehouse, *, reference_date=None):
+def assess(warehouse, *, reference_date=None, inventory_closed_before=None, metric_scope=None):
     """Inspect actual rows without mutating them or consulting evaluator metadata.
 
     Checks are snapshot-wide and do not prove the absence of every possible defect.
     """
     started = perf_counter()
+    if metric_scope is not None and metric_scope not in FIELDS:
+        raise ValueError("unknown metric scope")
+    relevant_business_relations = set(FIELDS[metric_scope]) if metric_scope is not None else None
     checks = []
     c = warehouse.connection
 
@@ -670,6 +673,11 @@ def assess(warehouse, *, reference_date=None):
                 }
             )
         for rule, relation, requirements, sql in CHECKS:
+            if (
+                relevant_business_relations is not None
+                and relation not in relevant_business_relations
+            ):
+                continue
             absent = {
                 name: sorted(fields - warehouse.columns.get(name, set()))
                 for name, fields in requirements.items()
@@ -695,8 +703,109 @@ def assess(warehouse, *, reference_date=None):
                     }
                 )
                 continue
-            total, bad = c.execute(sql).fetchone()
+            parameters = []
+            deferred = 0
+            if inventory_closed_before is not None and rule == "inventory.order_stock":
+                # Daily inventory is reported after the day closes. Check prior days
+                # and report current-day order lines as not yet evaluable.
+                day = inventory_closed_before.isoformat()
+                # Missing supporting inventory may be late, not a proven zero-stock sale.
+                sql = sql.replace(
+                    "s.available_units IS NULL OR s.available_units = 0",
+                    "s.available_units = 0",
+                )
+                sql += " WHERE CAST(timezone('Asia/Kolkata',o.ordered_at) AS DATE) < ?"
+                parameters = [day]
+                deferred = c.execute(
+                    """SELECT count(*) FROM stg_orders o JOIN stg_order_items l USING(order_id)
+                    WHERE CAST(timezone('Asia/Kolkata',o.ordered_at) AS DATE) >= ?""",
+                    [day],
+                ).fetchone()[0]
+                deferred += c.execute(
+                    """SELECT count(*) FROM stg_orders o JOIN stg_order_items l USING(order_id)
+                    LEFT JOIN stg_inventory s ON s.product_id=l.product_id AND s.region=o.region
+                    AND s.day=CAST(timezone('Asia/Kolkata',o.ordered_at) AS DATE)
+                    WHERE CAST(timezone('Asia/Kolkata',o.ordered_at) AS DATE) < ?
+                    AND s.available_units IS NULL""",
+                    [day],
+                ).fetchone()[0]
+            elif inventory_closed_before is not None and rule == "inventory.demand_reconciliation":
+                if (
+                    not {"day", "product_id", "region"} <= warehouse.columns.get("inventory", set())
+                    or "started_at" not in warehouse.columns.get("website_activity", set())
+                    or not {"product_id", "available_at"}
+                    <= warehouse.columns.get("products", set())
+                ):
+                    checks.append(
+                        {
+                            "rule_id": rule,
+                            "rule_version": "1.0",
+                            "relation": relation,
+                            "status": "unavailable",
+                            "classification": "unavailable",
+                            "detail": "Inventory or session time is unavailable for maturity checks.",
+                        }
+                    )
+                    continue
+                day = inventory_closed_before.isoformat()
+                coverage = c.execute(
+                    """WITH days AS (
+                        SELECT DISTINCT CAST(timezone('Asia/Kolkata',started_at) AS DATE) AS day
+                        FROM stg_website_activity
+                        WHERE CAST(timezone('Asia/Kolkata',started_at) AS DATE) < ?
+                    ), expected AS (
+                        SELECT d.day, count(DISTINCT p.product_id) * 4 AS n FROM days d
+                        LEFT JOIN stg_products p
+                        ON CAST(timezone('Asia/Kolkata',p.available_at) AS DATE) <= d.day
+                        GROUP BY d.day
+                    ), actual AS (
+                        SELECT i.day, count(DISTINCT (i.product_id,i.region)) AS n
+                        FROM stg_inventory i JOIN stg_products p USING(product_id)
+                        WHERE i.region IN ('North','South','East','West')
+                        AND CAST(timezone('Asia/Kolkata',p.available_at) AS DATE) <= i.day
+                        GROUP BY i.day
+                    ) SELECT e.day, e.n, coalesce(a.n,0) FROM expected e
+                    LEFT JOIN actual a USING(day) ORDER BY e.day""",
+                    [day],
+                ).fetchall()
+                complete_days = [
+                    observed_day
+                    for observed_day, expected, actual in coverage
+                    if expected > 0 and actual >= expected
+                ]
+                missing_days = sum(
+                    1 for _, expected, actual in coverage if expected == 0 or actual < expected
+                )
+                sql = sql.replace(
+                    "FROM stg_inventory) i",
+                    "FROM stg_inventory WHERE day IN (SELECT unnest(?::DATE[]))) i",
+                )
+                sql = sql.replace(
+                    "FROM stg_website_activity) s",
+                    "FROM stg_website_activity WHERE CAST(timezone('Asia/Kolkata',started_at) AS DATE) IN (SELECT unnest(?::DATE[]))) s",
+                )
+                parameters = [complete_days, complete_days]
+                deferred = (
+                    c.execute(
+                        """SELECT count(*) FROM stg_website_activity
+                    WHERE CAST(timezone('Asia/Kolkata',started_at) AS DATE) >= ?""",
+                        [day],
+                    ).fetchone()[0]
+                    + missing_days
+                )
+            total, bad = c.execute(sql, parameters).fetchone()
             record(rule, relation, bad, total)
+            if deferred:
+                checks.append(
+                    {
+                        "rule_id": rule,
+                        "rule_version": "1.0",
+                        "relation": relation,
+                        "status": "unavailable",
+                        "classification": "unavailable",
+                        "detail": f"{deferred} observations await required inventory reporting.",
+                    }
+                )
     else:
         required = {"customer_id", "quantity"}
         missing_fields = sorted(required - warehouse.columns.get("transactions", set()))

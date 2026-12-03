@@ -116,7 +116,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {
             "project": "PARADOX",
             "api_version": "v1",
-            "phase": "data_quality_intelligence",
+            "phase": "anomaly_detection",
             "engines": [
                 {"id": item.identity, "version": item.version, "status": item.availability.value}
                 for item in REGISTRY

@@ -1,0 +1,200 @@
+[
+  {
+    "case": 1,
+    "metric": "gross_sales",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "observations": 60,
+    "duration_ms": 3232.34
+  },
+  {
+    "case": 2,
+    "metric": "stockout_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 21,
+    "observations": 60,
+    "duration_ms": 1608.98
+  },
+  {
+    "case": 3,
+    "metric": "payment_success_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 2,
+    "observations": 60,
+    "duration_ms": 1387.62
+  },
+  {
+    "case": 4,
+    "metric": "order_volume",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 13,
+    "observations": 60,
+    "duration_ms": 1533.71
+  },
+  {
+    "case": 5,
+    "metric": "customer_churn_rate",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 3,
+    "observations": 60,
+    "duration_ms": 2154.1
+  },
+  {
+    "case": 6,
+    "metric": "return_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 8,
+    "observations": 60,
+    "duration_ms": 2091.27
+  },
+  {
+    "case": 7,
+    "metric": "order_volume",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "anomalies_detected",
+    "quality": "WARNING",
+    "incidents": 12,
+    "observations": 60,
+    "duration_ms": 1981.01
+  },
+  {
+    "case": 8,
+    "metric": "average_order_value",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 7,
+    "observations": 60,
+    "duration_ms": 2451.41
+  },
+  {
+    "case": 9,
+    "metric": "on_time_delivery_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "no_anomaly",
+    "quality": "PASS",
+    "incidents": 0,
+    "observations": 60,
+    "duration_ms": 1350.56
+  },
+  {
+    "case": 10,
+    "metric": "conversion_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 8,
+    "observations": 60,
+    "duration_ms": 1468.22
+  },
+  {
+    "case": 11,
+    "metric": "gross_sales",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "quality_blocked",
+    "quality": "BLOCKED",
+    "incidents": 0,
+    "observations": 0,
+    "duration_ms": 1297.35
+  },
+  {
+    "case": 12,
+    "metric": "gross_sales",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "quality_blocked",
+    "quality": "BLOCKED",
+    "incidents": 0,
+    "observations": 0,
+    "duration_ms": 1164.68
+  },
+  {
+    "case": 13,
+    "metric": "stockout_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 22,
+    "observations": 60,
+    "duration_ms": 1802.86
+  },
+  {
+    "case": 14,
+    "metric": "order_volume",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "anomalies_detected",
+    "quality": "WARNING",
+    "incidents": 28,
+    "observations": 60,
+    "duration_ms": 1830.0
+  },
+  {
+    "case": 15,
+    "metric": "conversion_rate",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "anomalies_detected",
+    "quality": "WARNING",
+    "incidents": 3,
+    "observations": 60,
+    "duration_ms": 2072.36
+  },
+  {
+    "case": 16,
+    "metric": "payment_success_rate",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 2,
+    "observations": 60,
+    "duration_ms": 1451.29
+  },
+  {
+    "case": 17,
+    "metric": "order_volume",
+    "start": "2023-01-01",
+    "end_exclusive": "2023-03-02",
+    "status": "anomalies_detected",
+    "quality": "PASS",
+    "incidents": 40,
+    "observations": 60,
+    "duration_ms": 1643.07
+  },
+  {
+    "case": 18,
+    "metric": "gross_sales",
+    "start": "2024-01-01",
+    "end_exclusive": "2024-03-01",
+    "status": "insufficient_evidence",
+    "quality": "PASS",
+    "incidents": 0,
+    "observations": 60,
+    "duration_ms": 2837.08
+  }
+]

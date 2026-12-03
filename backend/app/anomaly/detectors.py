@@ -46,18 +46,38 @@ DETECTORS = (
     ),
     Detector(
         "change_point",
-        "1.0",
+        "1.2",
         8,
         0.5,
         4,
-        "Compare adjacent four-observation medians",
-        "A descriptive shift, not a significance test.",
+        "Compare a four-observation median to a robust preceding reference",
+        "Requires eight preceding reference observations and four consistent recent observations; not a significance test.",
     ),
 )
 
 
 def registry():
-    return [asdict(item) for item in DETECTORS]
+    definitions = []
+    for item in DETECTORS:
+        definition = asdict(item)
+        definition.update(
+            supported_characteristics="finite numerical observations with comparable units",
+            reference_window="28 previous periods by default; API maximum 60, internal maximum 100",
+            direction="increase or decrease",
+            seasonal_assumption=(
+                "same weekday for daily observations only"
+                if item.id == "seasonal_weekday"
+                else "none"
+            ),
+            additional_thresholds=(
+                "Four consistent recent observations; displacement at least four MAD-based "
+                "scales when MAD is nonzero, plus four mean absolute reference deviations."
+                if item.id == "change_point"
+                else "None beyond the documented threshold and persistence."
+            ),
+        )
+        definitions.append(definition)
+    return definitions
 
 
 def _deviation(value, baseline):
@@ -73,13 +93,17 @@ def _extreme(value, baseline, history, threshold):
     return delta > max(abs(baseline) * 0.5, 1e-9)
 
 
-def detect(observations, *, window=28, grain="day"):
+def detect(observations, *, window=28, grain="day", minimum_reference_support=0):
     """Return alerts using only complete, finite, preceding observations.
 
     Items carry date, value and optionally status. Null/partial observations are not zero.
     A bounded trailing window is used; missing observations never enter a baseline.
     """
-    if not 8 <= window <= 100 or grain not in {"day", "week", "month"}:
+    if (
+        not 8 <= window <= 100
+        or grain not in {"day", "week", "month"}
+        or not 0 <= minimum_reference_support <= 1000
+    ):
         raise ValueError("invalid detector configuration")
     if len(observations) > 100:
         raise ValueError("too many observations")
@@ -98,6 +122,16 @@ def detect(observations, *, window=28, grain="day"):
         prior = [
             item["value"] for item in observations[max(0, index - window) : index] if valid(item)
         ]
+        reference_support = [
+            item.get("observation_count")
+            for item in observations[max(0, index - window) : index]
+            if valid(item)
+        ]
+        if minimum_reference_support and (
+            any(count is None or count < 0 for count in reference_support)
+            or sum(reference_support) < minimum_reference_support
+        ):
+            continue
         value = current["value"]
         candidates = []
         if len(prior) >= 8:
@@ -125,20 +159,33 @@ def detect(observations, *, window=28, grain="day"):
                     all(change > 0 for change in changes) or all(change < 0 for change in changes)
                 ):
                     candidates.append(("sustained_shift", baseline, len(history)))
-        if index >= 8:
-            before, after = observations[index - 7 : index - 3], observations[index - 3 : index + 1]
-            if all(valid(item) for item in before + after):
-                baseline = median(item["value"] for item in before)
-                change = _deviation(median(item["value"] for item in after), baseline)
-                if change is not None and abs(change) >= 0.5:
-                    candidates.append(("change_point", baseline, 4))
+        if index >= 11:
+            before = observations[max(0, index - window) : index - 3]
+            after = observations[index - 3 : index + 1]
+            reference = [item["value"] for item in before if valid(item)]
+            if len(reference) >= 8 and all(valid(item) for item in after):
+                baseline = median(reference)
+                after_median = median(item["value"] for item in after)
+                mean_deviation = sum(abs(item - baseline) for item in reference) / len(reference)
+                change = _deviation(after_median, baseline)
+                current_change = _deviation(value, baseline)
+                if (
+                    change is not None
+                    and abs(change) >= 0.5
+                    and current_change is not None
+                    and change * current_change > 0
+                    and all((item["value"] - baseline) * change > 0 for item in after)
+                    and _extreme(after_median, baseline, reference, 4.0)
+                    and abs(after_median - baseline) >= 4 * mean_deviation
+                ):
+                    candidates.append(("change_point", baseline, len(reference)))
         for detector, baseline, count in candidates:
             relative = _deviation(value, baseline)
             alerts.append(
                 {
                     "date": current["date"].isoformat(),
                     "detector": detector,
-                    "version": "1.0",
+                    "version": next(item.version for item in DETECTORS if item.id == detector),
                     "observed": value,
                     "baseline": baseline,
                     "absolute_deviation": value - baseline,
